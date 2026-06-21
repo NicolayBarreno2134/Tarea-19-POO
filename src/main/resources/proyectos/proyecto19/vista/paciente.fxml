@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="889.0" prefWidth="967.0" style="-fx-background-color: #CCFFD7;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="proyectos.proyecto19.controlador.PacienteController">
+
+    <children>
+        <Label style="-fx-border-style: dotted;" text="SISTEMA DE PACIENTES QUITO" textFill="#00a650">
+            <font>
+                <Font size="24.0" />
+            </font>
+        </Label>
+
+        <HBox prefHeight="46.0" prefWidth="967.0">
+            <children>
+                <Label prefHeight="52.0" prefWidth="335.0" text="INGRESE LOS DATOS DEL PACIENTE:" textFill="#047b10" />
+            </children>
+        </HBox>
+
+        <!-- Formulario -->
+        <HBox prefHeight="410.0" prefWidth="568.0" style="-fx-background-color: #9DFCDA;">
+            <children>
+                <HBox prefHeight="276.0" prefWidth="24.0" />
+                <HBox prefHeight="418.0" prefWidth="512.0">
+                    <children>
+                        <GridPane prefHeight="423.0" prefWidth="506.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="140.0" />
+                                <ColumnConstraints prefWidth="366.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints prefHeight="30.0" />
+                                <RowConstraints prefHeight="30.0" />
+                                <RowConstraints prefHeight="30.0" />
+                                <RowConstraints prefHeight="30.0" />
+                                <RowConstraints prefHeight="30.0" />
+                                <RowConstraints prefHeight="30.0" />
+                                <RowConstraints prefHeight="30.0" />
+                                <RowConstraints prefHeight="30.0" />
+                                <RowConstraints prefHeight="50.0" />
+                                <RowConstraints prefHeight="31.0" />
+                            </rowConstraints>
+                            <children>
+                                <Label text="CEDULA:" />
+                                <Label text="NOMBRES COMPLETOS:" GridPane.rowIndex="1" />
+                                <Label text="APELLIDOS COMPLETOS:" GridPane.rowIndex="2" />
+                                <Label text="TELEFONO PACIENTE:" GridPane.rowIndex="3" />
+                                <Label text="EMAIL DEL PACIENTE:" GridPane.rowIndex="4" />
+                                <Label text="FECHA DE NACIMIENTO:" GridPane.rowIndex="5" />
+                                <Label text="GENERO:" GridPane.rowIndex="6" />
+                                <Label text="TIPO DE SANGRE:" GridPane.rowIndex="7" />
+                                <Label text="ALERGIAS:" GridPane.rowIndex="8" />
+                                <Label text="ESTADO:" GridPane.rowIndex="9" />
+
+                                <TextField fx:id="txtCedula" GridPane.columnIndex="1" />
+                                <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtApellido" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtTelefono" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                <TextField fx:id="txtCorreo" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                <DatePicker fx:id="datePickerfechaNacimiento" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                                <HBox GridPane.columnIndex="1" GridPane.rowIndex="6">
+                                    <children>
+                                        <RadioButton fx:id="rbMasculino" text="MASCULINO" />
+                                        <RadioButton fx:id="rbFemenino" text="FEMENINO" />
+                                        <RadioButton fx:id="rbNoBinario" text="NO BINARIO" />
+                                    </children>
+                                </HBox>
+
+                                <ComboBox fx:id="comboBoxTipoSangre" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                                <TextArea fx:id="txtAlergias" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                                <CheckBox fx:id="checkActivo" text="ACTIVO" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                            </children>
+                        </GridPane>
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+
+        <!-- Botones -->
+        <HBox prefHeight="44.0" prefWidth="667.0" style="-fx-background-color: #79F2C6;">
+            <children>
+                <Button fx:id="btnGuardar" onAction="#guardar" style="-fx-background-color: #00F05A;" text="GUARDAR" />
+                <Button fx:id="btnActualizar" onAction="#actualizar" style="-fx-background-color: #E6FF00;" text="ACTUALIZAR" />
+                <Button fx:id="btnEliminar" onAction="#eliminar" style="-fx-background-color: #FF1500;" text="ELIMINAR" />
+                <Button fx:id="btnLimpiar" onAction="#limpiar" style="-fx-background-color: #00FFF2;" text="LIMPIAR" />
+            </children>
+        </HBox>
+
+        <!-- Tabla -->
+        <HBox prefHeight="296.0" prefWidth="667.0">
+            <children>
+                <TableView fx:id="tblPacientes" prefHeight="296.0" prefWidth="952.0" style="-fx-background-color: #D1FFE4;">
+                    <columns>
+                        <TableColumn fx:id="colCedula" text="CEDULA" />
+                        <TableColumn fx:id="colNombres" text="NOMBRES" />
+                        <TableColumn fx:id="colApellidos" prefWidth="116.0" text="APELLIDOS" />
+                        <TableColumn fx:id="colTelefono" prefWidth="118.0" text="TELEFONO" />
+                        <TableColumn fx:id="colEmail" minWidth="6.0" prefWidth="81.0" text="EMAIL" />
+                        <TableColumn fx:id="colFechaNacimiento" minWidth="5.0" prefWidth="107.0" text="FECHA NACIMIENTO" />
+                        <TableColumn fx:id="colGenero" prefWidth="57.0" text="GENERO" />
+                        <TableColumn fx:id="colTipoSangre" prefWidth="88.0" text="TIPO SANGRE" />
+                        <TableColumn fx:id="colAlergias" prefWidth="109.0" text="ALERGIAS" />
+                        <TableColumn fx:id="colActivo" prefWidth="104.0" text="ESTADO" />
+                    </columns>
+                </TableView>
+            </children>
+        </HBox>
+    </children>
+</VBox>
